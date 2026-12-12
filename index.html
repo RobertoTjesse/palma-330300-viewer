@@ -188,7 +188,7 @@ mapa.on("click", e=>{
 const pct = v => (v*100).toFixed(0)+"%";
 fetch("data/meta.json").then(r=>r.json()).then(m=>{
   document.getElementById("k3").textContent = pct(m.share_has_3_weighted);
-  document.getElementById("k30").textContent = pct(m.share_has_30);
+  document.getElementById("k30").textContent = pct(m.share_has_30_weighted);
   document.getElementById("k300").textContent = pct(m.share_has_300_weighted);
   document.getElementById("k3").parentElement.title =
     `edificios ${pct(m.share_has_3)} · viviendas ${pct(m.share_has_3_weighted)}`;

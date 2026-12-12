@@ -3,7 +3,7 @@
 Visor interactivo en 3D de la regla 3-30-300 para Palma de Mallorca, calculado a partir del **LiDAR
 PNOA 2024** (vuelo NPC03, ≥5 puntos/m²) del IGN/CNIG, catastro y OpenStreetMap.
 
-> **En vivo:** _se añade al publicar_
+> **En vivo:** https://robertotjesse.github.io/palma-330300-viewer/
 
 ## Qué se muestra
 
@@ -27,7 +27,12 @@ Cada edificio aparece coloreado según la regla activa: **verde** cumple, **nara
 | Nord | 71,2 % | 1,4 % | 54,5 % |
 | Llevant | 66,2 % | 0,0 % | 48,1 % |
 | Centre | 50,7 % | 0,0 % | 89,5 % |
-| **Ciudad** | **71,0 %** | **3,0 %** | **60,2 %** |
+| **Ciudad** | **71,0 %** | **7,9 %** | **60,2 %** |
+
+Dos cifras conviven y conviene no confundirlas: en el mapa, cada edificio se colorea con el **máximo
+de sus viviendas**, así que el 95,3 % de los edificios tiene al menos una vivienda que ve ≥3 árboles,
+mientras que ponderando por vivienda el resultado baja al 71,0 %. Las columnas de la tabla son
+**ponderadas por viviendas** (las que usa el visor).
 
 Que en Centre y Llevant el 30 % de copa sea 0,0 % no es un error: el máximo de copa en 500 m medido
 para cualquier vivienda es 18,3 % (Centre) y 20,2 % (Llevant), así que ninguna llega al umbral.
@@ -80,7 +85,7 @@ python3 scripts/serve_range.py 8899     # → http://127.0.0.1:8899
 - LiDAR PNOA 2024 (NPC03) — © IGN/CNIG, uso libre con atribución.
 - Catastro — © Dirección General del Catastro.
 - OpenStreetMap — © colaboradores de OpenStreetMap, ODbL.
-- Carto basemaps (teselas de fondo) — © CARTO, © OpenStreetMap.
+- OpenFreeMap (`tiles.openfreemap.org`, estilo `dark`) — © OpenStreetMap, datos ODbL.
 
 Los datos derivados (PMTiles, agregados) se publican con la misma atribución. No se ha usado ninguna
 capa 3D comercial (Google Photorealistic 3D Tiles): sus condiciones prohíben el almacenamiento y la
