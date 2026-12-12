@@ -16,7 +16,7 @@
   #mapa{position:absolute;inset:0}
   .panel{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:14px;
     backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.5)}
-  #hud{left:18px;top:18px;width:330px;padding:16px}
+  #hud{left:18px;top:18px;width:326px;padding:16px}
   .sub{color:var(--dim);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase}
   h1{margin:2px 0 10px;font-size:17.5px;font-weight:660;letter-spacing:.1px}
   .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
@@ -30,12 +30,6 @@
     cursor:pointer;transition:.15s}
   .seg button.on{background:rgba(56,189,248,.18);color:#e2f6ff;font-weight:640}
   .seg button:hover{color:var(--text)}
-  label.ctl{display:flex;justify-content:space-between;margin-top:11px;font-size:11.5px;color:var(--dim)}
-  label.ctl output{color:var(--text);font-variant-numeric:tabular-nums}
-  input[type=range]{-webkit-appearance:none;width:100%;height:3px;border-radius:3px;
-    background:rgba(255,255,255,.16);outline:0;margin-top:6px}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;
-    background:var(--acento);cursor:pointer;box-shadow:0 0 0 3px rgba(56,189,248,.18)}
   .chips{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
   .chip{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--dim);border-radius:999px;
     padding:6px 11px;font-size:11px;cursor:pointer;user-select:none;transition:.15s}
@@ -76,13 +70,8 @@
     <button data-regla="30">30 · copa</button>
     <button data-regla="300">300 · verde</button>
   </div>
-  <label class="ctl">Exageración de altura <output id="exagOut">1,5×</output></label>
-  <input type="range" id="exag" min="0.5" max="4" step="0.1" value="1.5">
-  <label class="ctl">Hexágonos <output id="hexOut">no</output></label>
-  <input type="range" id="hexRadio" min="0" max="6" step="1" value="0">
   <div class="chips">
     <div class="chip on" id="chipArboles">Árboles</div>
-    <div class="chip" id="chipHex">Vista hexagonal</div>
     <div class="chip on" id="chipDistritos">Distritos</div>
     <div class="chip" id="chipPlano">2D</div>
   </div>
@@ -101,11 +90,10 @@
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script>
-<script src="https://unpkg.com/deck.gl@9.1.14/dist.min.js"></script>
 <script>
 "use strict";
 // ---------------------------------------------------------------- estado
-const estado = {regla:"3", exag:1.5, hex:0, arboles:true, distritos:true, plano:false};
+const estado = {regla:"3", arboles:true, distritos:true, plano:false};
 const CAMPO = {"3":"r3","30":"r30","300":"r300"};
 const CUMPLE="#22c55e", NOCUMPLE="#f97316", SINDATOS="#64748b";
 
@@ -122,13 +110,8 @@ maplibregl.addProtocol("pmtiles", protocolo.tile);
 
 const mapa = new maplibregl.Map({
   container:"mapa",
-  style:{version:8,
-    sources:{base:{type:"raster",tileSize:256,
-      tiles:["https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png"],
-      attribution:'© OpenStreetMap · © CARTO · LiDAR PNOA © IGN/CNIG'}},
-    layers:[{id:"fondo",type:"background",paint:{"background-color":"#080b10"}},
-            {id:"base",type:"raster",source:"base",
-             paint:{"raster-opacity":.5,"raster-saturation":-.4,"raster-brightness-max":.8}}]},
+  // OpenFreeMap: teselas vectoriales OSM, sin clave de API y sin límite de uso
+  style:"https://tiles.openfreemap.org/styles/dark",
   center:[2.6478,39.5696], zoom:13.2, pitch:56, bearing:-22, antialias:true, maxPitch:78
 });
 mapa.addControl(new maplibregl.AttributionControl({compact:true}));
@@ -138,12 +121,12 @@ mapa.on("load", () => {
   mapa.addSource("palma", {type:"vector", url:"pmtiles://data/palma.pmtiles",
                            attribution:"regla 3-30-300 · Palma"});
 
-  // edificios en extrusión
+  // edificios en extrusión, altura LiDAR real (sin exageración)
   mapa.addLayer({
     id:"edificios", type:"fill-extrusion", source:"palma", "source-layer":"buildings",
     paint:{
       "fill-extrusion-color": exprColor(),
-      "fill-extrusion-height": ["*", ["coalesce", ["to-number", ["get","h"]], 6], estado.exag],
+      "fill-extrusion-height": ["coalesce", ["to-number", ["get","h"]], 6],
       "fill-extrusion-base": 0,
       "fill-extrusion-opacity": .92,
       "fill-extrusion-vertical-gradient": true,
@@ -179,42 +162,12 @@ function cargarFin(){
   setTimeout(()=>c.remove(), 600);
 }
 
-// ---------------------------------------------------------------- hexágonos (deck.gl)
-let overlay = null, centroides = null;
-fetch("data/centroids.json").then(r=>r.json()).then(filas=>{
-  centroides = filas.map(f=>({position:[f[0],f[1]], r3:f[2], r30:f[3], r300:f[4], h:f[5]}));
-  overlay = new deck.MapboxOverlay({interleaved:true, layers:[]});
-  mapa.addControl(overlay);
-  refrescarHex();
-});
-
-function refrescarHex(){
-  if(!overlay) return;
-  if(!estado.hex){ overlay.setProps({layers:[]}); return; }
-  const campo = CAMPO[estado.regla];
-  overlay.setProps({layers:[
-    new deck.HexagonLayer({
-      id:"hex", data:centroides, extruded:true, radius:estado.hex*100, coverage:.85,
-      getPosition:d=>d.position,
-      getColorWeight:d=>d[campo]===2?1:(d[campo]===1?0:null),
-      colorAggregation:"MEAN",
-      getElevationWeight:()=>1, elevationAggregation:"SUM", elevationScale:.5,
-      colorRange:[[249,115,22],[251,146,60],[253,186,116],[190,227,140],[34,197,94]],
-      elevationRange:[0,120], upperPercentile:97,
-      material:{ambient:.55,diffuse:.8,shininess:12},
-      transitions:{elevationScale:250},
-      pickable:true,
-    })
-  ]});
-}
-
 // ---------------------------------------------------------------- interacción
 const detalle = document.getElementById("detalle");
 const PUNTO = v => v===2?'<span style="color:#22c55e">●</span>'
   : v===1?'<span style="color:#f97316">●</span>':'<span style="color:#64748b">●</span>';
 
 mapa.on("mousemove", e=>{
-  if(estado.hex) return;
   const f = mapa.queryRenderedFeatures(e.point, {layers:["edificios"], radius:3})[0];
   mapa.getCanvas().style.cursor = f ? "pointer" : "";
 });
@@ -248,32 +201,16 @@ fetch("data/meta.json").then(r=>r.json()).then(m=>{
 function repintar(){
   if(mapa.getLayer("edificios")){
     mapa.setPaintProperty("edificios", "fill-extrusion-color", exprColor());
-    mapa.setPaintProperty("edificios", "fill-extrusion-height",
-      ["*", ["coalesce", ["to-number", ["get","h"]], 6], estado.exag]);
     mapa.setPaintProperty("edificios-planos", "fill-color", exprColor());
   }
-  refrescarHex();
 }
 document.querySelectorAll("#segRegla button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("#segRegla button").forEach(x=>x.classList.remove("on"));
   b.classList.add("on"); estado.regla = b.dataset.regla; repintar(); sincronizarURL();
 });
-const exag=document.getElementById("exag"), exagOut=document.getElementById("exagOut");
-exag.oninput=()=>{ estado.exag=+exag.value;
-  exagOut.textContent=estado.exag.toFixed(1).replace(".",",")+"×"; repintar(); };
-const hexRadio=document.getElementById("hexRadio"), hexOut=document.getElementById("hexOut");
-hexRadio.oninput=()=>{ estado.hex=+hexRadio.value;
-  hexOut.textContent=estado.hex?estado.hex*100+" m":"no";
-  document.getElementById("chipHex").classList.toggle("on", !!estado.hex);
-  refrescarHex(); sincronizarURL(); };
 document.getElementById("chipArboles").onclick=e=>{
   estado.arboles=!estado.arboles; e.currentTarget.classList.toggle("on",estado.arboles);
   mapa.setLayoutProperty("arboles","visibility", estado.arboles?"visible":"none");
-};
-document.getElementById("chipHex").onclick=e=>{
-  estado.hex = estado.hex?0:3; hexRadio.value=estado.hex;
-  hexOut.textContent=estado.hex?estado.hex*100+" m":"no";
-  e.currentTarget.classList.toggle("on",!!estado.hex); refrescarHex(); sincronizarURL();
 };
 document.getElementById("chipDistritos").onclick=e=>{
   estado.distritos=!estado.distritos; e.currentTarget.classList.toggle("on",estado.distritos);
@@ -310,7 +247,7 @@ document.getElementById("recorrido").onclick=()=>{
 // ---------------------------------------------------------------- estado en la URL
 function sincronizarURL(){
   const c=mapa.getCenter();
-  history.replaceState(null,"",`#r=${estado.regla}&e=${estado.exag}&h=${estado.hex}`+
+  history.replaceState(null,"",`#r=${estado.regla}`+
     `&z=${mapa.getZoom().toFixed(2)}&x=${c.lng.toFixed(4)}&y=${c.lat.toFixed(4)}`+
     `&p=${mapa.getPitch().toFixed(0)}&b=${mapa.getBearing().toFixed(0)}`);
 }
@@ -321,11 +258,6 @@ mapa.on("moveend", sincronizarURL);
   if(h.get("r")){ estado.regla=h.get("r");
     document.querySelectorAll("#segRegla button").forEach(b=>
       b.classList.toggle("on",b.dataset.regla===estado.regla)); }
-  if(h.get("e")){ estado.exag=+h.get("e"); exag.value=estado.exag;
-    exagOut.textContent=estado.exag.toFixed(1).replace(".",",")+"×"; }
-  if(h.get("h")){ estado.hex=+h.get("h"); hexRadio.value=estado.hex;
-    hexOut.textContent=estado.hex?estado.hex*100+" m":"no";
-    document.getElementById("chipHex").classList.toggle("on",!!estado.hex); }
   if(h.get("z")) mapa.jumpTo({center:[+h.get("x"),+h.get("y")], zoom:+h.get("z"),
     pitch:+h.get("p")||56, bearing:+h.get("b")||-22});
 })();

@@ -41,16 +41,15 @@ datos/buildings.geojsonl  →  tippecanoe  →  tile-join  →  pmtiles convert 
 - **PMTiles** de 9,4 MB (teselas vectoriales z11–z16, capas `buildings` y `trees`). GitHub Pages sirve
   peticiones HTTP `Range`, así que el archivo se lee por trozos: el visor descarga solo las teselas
   que necesita.
-- **MapLibre GL** dibuja los edificios en extrusión con su altura LiDAR; **deck.gl** añade la
-  agregación hexagonal en 3D.
-- Sin claves de API y sin servidor: todo es estático.
+- **MapLibre GL** dibuja los edificios en extrusión con su altura LiDAR real y las etiquetas del mapa
+  base. Fondo vectorial **OpenFreeMap** (estilo `dark`): sin clave de API y sin límite de uso.
+- Sin claves, sin servidor: todo es estático.
 
 ```
 .
-├── index.html            visor (MapLibre + PMTiles + deck.gl)
+├── index.html            visor (MapLibre + PMTiles)
 ├── data/
 │   ├── palma.pmtiles     edificios + árboles (9,4 MB)
-│   ├── centroids.json    centroides para los hexágonos (1,2 MB)
 │   ├── districts.json    polígonos y tabla por distrito
 │   └── meta.json         totales de la ciudad
 └── scripts/
