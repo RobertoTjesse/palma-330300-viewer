@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué es la regla 3-30-300? — Palma</title>
+<style>
+  :root{
+    --bg:#080b10; --panel:#0e1319; --line:rgba(255,255,255,.10); --text:#e9eff5;
+    --dim:#93a1ae; --verde:#22c55e; --naranja:#f97316; --amarillo:#facc15; --acento:#38bdf8;
+    --max:760px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.65 ui-sans-serif,-apple-system,"Segoe UI",Inter,sans-serif}
+  a{color:var(--acento);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{border-bottom:1px solid var(--line);padding:18px 24px;display:flex;
+    justify-content:space-between;align-items:center;gap:16px;position:sticky;top:0;
+    background:rgba(8,11,16,.92);backdrop-filter:blur(12px);z-index:10}
+  header .marca{font-size:13px;letter-spacing:.5px;color:var(--dim);text-transform:uppercase}
+  .volver{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--text)}
+  main{max-width:var(--max);margin:0 auto;padding:48px 24px 96px}
+  h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 14px;letter-spacing:-.5px}
+  .entradilla{font-size:19px;color:var(--dim);margin:0 0 34px}
+  h2{font-size:23px;margin:52px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:26px 0 8px}
+  p{margin:0 0 16px}
+  .reglas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 8px}
+  .regla{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .regla .n{font-size:34px;font-weight:700;line-height:1;letter-spacing:-1px}
+  .regla:nth-child(1) .n{color:var(--verde)}
+  .regla:nth-child(2) .n{color:var(--amarillo)}
+  .regla:nth-child(3) .n{color:var(--acento)}
+  .regla p{margin:8px 0 0;font-size:14px;color:var(--dim)}
+  figure{margin:28px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+  figure img,figure svg{display:block;width:100%;height:auto}
+  figcaption{padding:10px 14px;font-size:12.5px;color:var(--dim);border-top:1px solid var(--line)}
+  .nota{background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.25);border-radius:12px;
+    padding:14px 16px;font-size:14.5px;margin:24px 0}
+  .nota strong{color:var(--text)}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
+  td b{font-variant-numeric:tabular-nums}
+  ul{margin:0 0 16px;padding-left:22px}
+  li{margin:6px 0}
+  .firma{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-size:13px;color:var(--dim)}
+  .cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+  .cifra{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .cifra b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+  .cifra span{font-size:12px;color:var(--dim)}
+  .cifra:nth-child(1) b{color:var(--verde)}
+  .cifra:nth-child(2) b{color:var(--amarillo)}
+  .cifra:nth-child(3) b{color:var(--acento)}
+  @media (max-width:620px){.reglas,.cifras{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">Palma de Mallorca · 3-30-300</div>
+  <a class="volver" href="index.html">← Volver al mapa</a>
+</header>
+
+<main>
+  <h1>¿Qué es la regla 3-30-300?</h1>
+  <p class="entradilla">
+    Una regla sencilla para decir si un barrio tiene suficiente verde a la vista y a mano.
+    Tres números, medidos desde la ventana de casa.
+  </p>
+
+  <div class="reglas">
+    <div class="regla"><div class="n">3</div><p>Ver al menos <b>3 árboles</b> desde casa.</p></div>
+    <div class="regla"><div class="n">30</div><p>Que el barrio tenga al menos un <b>30 % de copa</b>.</p></div>
+    <div class="regla"><div class="n">300</div><p>Tener un <b>espacio verde a menos de 300 m</b>.</p></div>
+  </div>
+
+  <h2>De dónde viene</h2>
+  <p>
+    La formuló el investigador <b>Cecil Konijnendijk</b> (Universidad de Columbia Británica) en 2023
+    como una regla de bolsillo para técnicos y políticos: resume en tres cifras lo que la evidencia
+    asocia con confort térmico, salud mental, actividad física y biodiversidad urbana. No es una
+    norma legal: es una referencia, y cada ciudad la adapta.
+  </p>
+
+  <h2>Cómo se mide aquí</h2>
+  <p>
+    Todo se calcula con el <b>LiDAR del PNOA 2024</b> (vuelo NPC03, ≥5 puntos/m²) del IGN, más
+    catastro y OpenStreetMap. Nada de estimaciones a ojo: los árboles son copas detectadas en la nube
+    de puntos, y las alturas salen de la propia nube.
+  </p>
+
+  <h3>3 · árboles visibles</h3>
+  <p>
+    Para cada árbol se calcula qué se ve desde su copa: el observador se coloca en la parte alta de la
+    copa y se pregunta qué puntos del suelo quedan a la vista a 1,8 m de altura, en un radio de 30 m.
+    Cada punto acumula +1 por cada árbol que lo ve. Después, cada vivienda toma el <b>máximo de su
+    edificio</b>: si hay tres árboles visibles desde cualquier ventana, cumple.
+  </p>
+  <div class="nota">
+    <strong>Detalle honesto:</strong> el cálculo usa altura sobre el suelo, así que los edificios y las
+    copas bloquean la vista, pero <b>las colinas no</b>. En una ciudad con el relieve de Palma eso
+    favorece ligeramente a los barrios altos.
+  </div>
+
+  <h3>30 · cobertura de copa</h3>
+  <p>
+    Se mide qué fracción de un círculo de 500 m alrededor de la vivienda está cubierta por vegetación
+    de más de 2 m. Es una medida de área, no de sensación: no distingue un parque grande de muchos
+    árboles dispersos.
+  </p>
+  <div class="nota">
+    <strong>Ojo con las cifras:</strong> en Palma muy pocas viviendas llegan al 30 % (7,9 % ponderado).
+    No es un error: el máximo de copa en 500 m para cualquier vivienda de Centre es 18,3 %. El umbral,
+    pensado para ciudades más verdes, aquí casi nadie lo alcanza.
+  </div>
+
+  <h3>300 · verde cerca</h3>
+  <p>
+    Distancia caminando por la red viaria (OSM) hasta un espacio verde de al menos 300 m². Se usa red
+    viaria, no línea recta, porque una autopista o un muro no son un paseo.
+  </p>
+
+  <h2>Qué sale en Palma</h2>
+  <div class="cifras">
+    <div class="cifra"><b>71 %</b><span>de las viviendas ve ≥3 árboles</span></div>
+    <div class="cifra"><b>7,9 %</b><span>tiene ≥30 % de copa en 500 m</span></div>
+    <div class="cifra"><b>60 %</b><span>tiene verde a ≤300 m</span></div>
+  </div>
+  <p>
+    Cifras ponderadas por vivienda sobre 39.481 edificios con vivienda. En el mapa, cada edificio se
+    colorea con el máximo de sus viviendas, así que el 95 % de los edificios tiene al menos una
+    vivienda que ve tres árboles.
+  </p>
+
+  <table>
+    <thead><tr><th>Distrito</th><th>3 · árboles</th><th>30 · copa</th><th>300 · verde</th></tr></thead>
+    <tbody>
+      <tr><td>Ponent</td><td><b>77,1 %</b></td><td><b>22,6 %</b></td><td><b>68,1 %</b></td></tr>
+      <tr><td>Platja de Palma i Sant Jordi</td><td><b>78,3 %</b></td><td><b>5,9 %</b></td><td><b>61,3 %</b></td></tr>
+      <tr><td>Nord</td><td><b>71,2 %</b></td><td><b>1,4 %</b></td><td><b>54,5 %</b></td></tr>
+      <tr><td>Llevant</td><td><b>66,2 %</b></td><td><b>0,0 %</b></td><td><b>48,1 %</b></td></tr>
+      <tr><td>Centre</td><td><b>50,7 %</b></td><td><b>0,0 %</b></td><td><b>89,5 %</b></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Qué no mide</h2>
+  <ul>
+    <li><b>Calidad</b> del arbolado: una palmera y un plátano cuentan igual, aunque den sombra muy distinta.</li>
+    <li><b>Accesibilidad real</b> del verde: un jardín privado con verja no es un parque.</li>
+    <li><b>Palmeras</b>: se detectan peor en el LiDAR, así que están infravaloradas.</li>
+    <li><b>Terreno</b>: las colinas no bloquean la vista (ver arriba).</li>
+  </ul>
+
+  <h2>Cómo usarlo con criterio</h2>
+  <p>
+    Sirve para <b>comparar barrios entre sí</b> y para detectar dónde plantar tiene más efecto, no para
+    aprobar o suspender una promoción. Un edificio en el casco antiguo puede fallar la regla 3 y aun
+    así tener sombra y vida de calle; un polígono residencial puede cumplirla y no tener ni una tienda.
+  </p>
+
+  <div class="firma">
+    Datos: LiDAR PNOA 2024 (© IGN/CNIG), Catastro, OpenStreetMap (ODbL).
+    Fondo: OpenFreeMap y ortofoto PNOA. Geocodificador: CartoCiudad (IGN).
+    Visor y método: <a href="https://github.com/RobertoTjesse/palma-330300-viewer">repositorio público</a>.
+  </div>
+</main>
+</body>
+</html>
