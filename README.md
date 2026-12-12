@@ -18,6 +18,15 @@ La regla 3-30-300 dice que toda vivienda debería:
 Cada edificio aparece coloreado según la regla activa: **verde** cumple, **naranja** no cumple,
 **gris** sin datos (sin cobertura LiDAR o red viaria insuficiente).
 
+Además:
+
+- **Barrios**: al alejar el mapa, los edificios se funden y aparecen los barrios coloreados por su
+  cuota de cumplimiento (rampa rojo → verde). Solo se pintan los barrios con límite publicado
+  (31 de ~90 en OSM); el resto queda sin relleno a propósito, antes que inventar geometría.
+- **Buscador de direcciones**: geocodificador CartoCiudad del IGN, sin clave.
+- **Fondo**: oscuro y claro (OpenFreeMap, vectoriales) u **ortofoto PNOA** del IGN por WMTS. Ninguno
+  necesita clave de API.
+
 ## Resultados (Palma, 39 481 edificios con viviendas)
 
 | Distrito | ≥3 árboles (viviendas) | ≥30 % copa | ≤300 m verde |
