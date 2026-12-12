@@ -1,0 +1,18 @@
+{
+ "city": "palma",
+ "n_parts": 250852.0,
+ "n_dwellings_declared": 179548.0,
+ "n_valued_3": 227366.0,
+ "share_has_3": 0.7860849907198086,
+ "share_has_3_weighted": 0.7100054457081367,
+ "n_valued_30": 228925.0,
+ "share_has_30": 0.14216009610134323,
+ "share_has_30_weighted": 0.07941813194135298,
+ "n_valued_300": 239386.0,
+ "share_has_300": 0.5164378869273892,
+ "share_has_300_weighted": 0.602184087509681,
+ "mean_canopy_pct_500m": 19.516452524025272,
+ "median_dist_green_m": 267.77173999727734,
+ "n_buildings": 39481,
+ "n_trees": 1337909
+}

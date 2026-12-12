@@ -1,0 +1,4 @@
+*.geojsonl
+.DS_Store
+__pycache__/
+*.mbtiles
