@@ -70,11 +70,19 @@
     box-shadow:0 0 0 6px rgba(56,189,248,.25)}
   .maplibregl-ctrl-attrib{display:none!important}
   .maplibregl-ctrl-attrib a{color:#8b98a5!important}
-  @media (max-width:760px){#hud{width:calc(100% - 36px)}#detalle,#leyenda{display:none!important}}
+  #hudToggle{position:absolute;right:14px;top:14px;z-index:40;display:none;width:44px;height:44px;
+    align-items:center;justify-content:center;border-radius:12px;font-size:19px;cursor:pointer;color:var(--text)}
+  #hud.oculto{display:none!important}
+  @media (max-width:760px){
+    #hud{width:calc(100% - 36px);max-height:calc(100% - 92px)}
+    #detalle,#leyenda{display:none!important}
+    #hudToggle{display:flex}
+  }
 </style>
 </head>
 <body>
 <div id="mapa"></div>
+<button id="hudToggle" class="panel" aria-label="Menú">☰</button>
 
 <div id="hud" class="panel">
   <div class="sub">Palma de Mallorca · LiDAR PNOA 2024</div>
@@ -188,10 +196,12 @@ function añadirCapas(){
     paint:{"line-color":"rgba(10,14,20,.55)","line-width":["interpolate",["linear"],["zoom"],10,.4,14,1.1],
            "line-opacity":["interpolate",["linear"],["zoom"],13,1,15.2,0]}});
   mapa.addLayer({id:"barri-nombre", type:"symbol", source:"barris",
-    minzoom:10.2, maxzoom:15.5,
-    layout:{"text-field":["get","name"],"text-size":["interpolate",["linear"],["zoom"],10,9,14,13],
-            "text-font":["Noto Sans Regular"],"text-padding":2},
-    paint:{"text-color":"#f2f7fb","text-halo-color":"rgba(6,10,14,.85)","text-halo-width":1.5}});
+    minzoom:10.2, maxzoom:16,
+    layout:{"text-field":["get","name"],"text-size":["interpolate",["linear"],["zoom"],10,10,13,12,15,15],
+            "text-font":["Noto Sans Regular"],"text-padding":3,"text-max-width":9,
+            "symbol-sort-key":["get","osm_barri"]},
+    paint:{"text-color":"#ffffff","text-halo-color":"rgba(4,8,12,.95)","text-halo-width":2.2,
+           "text-halo-blur":0.4}});
 
   // --- distritos oficiales (IBESTAT): borde discontinuo + nombre
   mapa.addLayer({id:"districte-borde", type:"line", source:"districtes",
@@ -219,6 +229,10 @@ function añadirCapas(){
   mapa.addLayer({id:"arboles", type:"circle", source:"palma", "source-layer":"trees", minzoom:13,
     paint:{"circle-radius":["interpolate",["linear"],["zoom"],13,1.2,16,3,18,5],
            "circle-color":"#4ade80","circle-opacity":.4}});
+
+  // etiquetas por encima de los edificios y árboles (no se esconden entre ellos)
+  if (mapa.getLayer("districte-nombre")) mapa.moveLayer("districte-nombre");
+  if (mapa.getLayer("barri-nombre")) mapa.moveLayer("barri-nombre");
 
   aplicarVisibilidad();
   if (!listo){ listo = true; cargarFin(); }
@@ -379,6 +393,14 @@ document.getElementById("chipPlano").onclick = e=>{
   mapa.easeTo({pitch: estado.plano?0:52, duration:700});
 };
 document.getElementById("chipAyuda").onclick = ()=>{ location.href = "que-es.html"; };
+
+// ---------------------------------------------------------------- móvil: plegar el panel
+(function(){
+  const hud = document.getElementById("hud"), t = document.getElementById("hudToggle");
+  const colapsar = (oculto) => { hud.classList.toggle("oculto", oculto); t.textContent = oculto ? "☰" : "✕"; };
+  if (window.matchMedia("(max-width:760px)").matches) colapsar(true);
+  t.onclick = () => colapsar(!hud.classList.contains("oculto"));
+})();
 
 // ---------------------------------------------------------------- estado en la URL
 function sincronizarURL(){
