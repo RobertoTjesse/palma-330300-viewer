@@ -1,0 +1,659 @@
+{
+ "source": "IBESTAT CL_BARRIOS_ES53 (01.000, nov 2026) — https://ibestat.es",
+ "municipality": {
+  "code": "07040",
+  "name": "Palma"
+ },
+ "districts": [
+  {
+   "code": "07040_D01_CENTRE",
+   "name_ca": "Districte 01: centre",
+   "name_es": "Distrito 01: centre"
+  },
+  {
+   "code": "07040_D02_PONENT",
+   "name_ca": "Districte 02: ponent",
+   "name_es": "Distrito 02: ponent"
+  },
+  {
+   "code": "07040_D03_NORD",
+   "name_ca": "Districte 03: nord",
+   "name_es": "Distrito 03: nord"
+  },
+  {
+   "code": "07040_D04_LLEVANT",
+   "name_ca": "Districte 04: llevant",
+   "name_es": "Distrito 04: llevant"
+  },
+  {
+   "code": "07040_D05_PLATJA_PALMA",
+   "name_ca": "Districte 05: Platja de Palma",
+   "name_es": "Distrito 05: Platja de Palma"
+  }
+ ],
+ "barris": [
+  {
+   "code": "07040_B001_PUIG_SANT_PERE",
+   "name_ca": "Puig de Sant Pere",
+   "name_es": "Puig de Sant Pere",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B002_JAUME_III",
+   "name_ca": "Jaume III",
+   "name_es": "Jaume III",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B003_LLOTJA_BORN",
+   "name_ca": "La Llotja - el Born",
+   "name_es": "La Llotja - el Born",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B004_SANT_JAUME",
+   "name_ca": "Sant Jaume",
+   "name_es": "Sant Jaume",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B005_SANT_NICOLAU",
+   "name_ca": "Sant Nicolau",
+   "name_es": "Sant Nicolau",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B006_CORT",
+   "name_ca": "Cort",
+   "name_es": "Cort",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B007_SEU",
+   "name_ca": "La Seu",
+   "name_es": "La Seu",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B008_MONTI_SION",
+   "name_ca": "Monti-sion",
+   "name_es": "Monti-sion",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B009_CALATRAVA",
+   "name_ca": "Sa Calatrava",
+   "name_es": "Sa Calatrava",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B010_SINDICAT",
+   "name_ca": "El Sindicat",
+   "name_es": "El Sindicat",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B011_MERCAT",
+   "name_ca": "Mercat de l'Olivar",
+   "name_es": "Mercat de l'Olivar",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B012_MISSIO",
+   "name_ca": "La Missió",
+   "name_es": "La Missió",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B013_PLACA_PATINS",
+   "name_ca": "Plaça dels Patins",
+   "name_es": "Plaça dels Patins",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B088_ZONA_PORTUARIA",
+   "name_ca": "Zona portuària",
+   "name_es": "Zona portuària",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B089_CABRERA",
+   "name_ca": "Subarxipèlag de Cabrera",
+   "name_es": "Subarxipèlag de Cabrera",
+   "district_code": "07040_D01_CENTRE",
+   "district": "Districte 01: centre"
+  },
+  {
+   "code": "07040_B014_SANT_AGUSTI",
+   "name_ca": "Sant Agustí",
+   "name_es": "Sant Agustí",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B015_CALA_MAJOR",
+   "name_ca": "Cala Major",
+   "name_es": "Cala Major",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B016_PORTOPI",
+   "name_ca": "Portopí",
+   "name_es": "Portopí",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B017_BONANOVA",
+   "name_ca": "La Bonanova",
+   "name_es": "La Bonanova",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B018_GENOVA",
+   "name_ca": "Gènova",
+   "name_es": "Gènova",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B019_TERRENO",
+   "name_ca": "El Terreno",
+   "name_es": "El Terreno",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B020_BELLVER",
+   "name_ca": "Bellver",
+   "name_es": "Bellver",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B021_SON_ARMADANS",
+   "name_ca": "Son Armadans",
+   "name_es": "Son Armadans",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B022_TEULERA",
+   "name_ca": "Sa Teulera",
+   "name_es": "Sa Teulera",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B023_SON_ESPANYOLET",
+   "name_ca": "Son Espanyolet",
+   "name_es": "Son Espanyolet",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B024_SON_DURETA",
+   "name_ca": "Son Dureta",
+   "name_es": "Son Dureta",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B025_SANTA_CATALINA",
+   "name_ca": "Santa Catalina",
+   "name_es": "Santa Catalina",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B026_JONQUET",
+   "name_ca": "Es Jonquet",
+   "name_es": "Es Jonquet",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B027_SON_PERETO",
+   "name_ca": "Son Peretó",
+   "name_es": "Son Peretó",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B028_SON_FLOR",
+   "name_ca": "Son Flor",
+   "name_es": "Son Flor",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B029_SON_SERRA_VILETA",
+   "name_ca": "Son Serra - sa Vileta",
+   "name_es": "Son Serra - sa Vileta",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B030_SON_ROCA",
+   "name_ca": "Son Roca",
+   "name_es": "Son Roca",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B031_SON_XIMELIS",
+   "name_ca": "Son Ximelis",
+   "name_es": "Son Ximelis",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B032_SON_ANGLADA",
+   "name_ca": "Son Anglada",
+   "name_es": "Son Anglada",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B033_SON_RAPINYA",
+   "name_ca": "Son Rapinya",
+   "name_es": "Son Rapinya",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B034_ALMENDROS_SON_PACS",
+   "name_ca": "Los Almendros - Son Pacs",
+   "name_es": "Los Almendros - Son Pacs",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B035_SON_XIGALA",
+   "name_ca": "Son Xigala",
+   "name_es": "Son Xigala",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B036_SON_VIDA",
+   "name_ca": "Son Vida",
+   "name_es": "Son Vida",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B037_SON_COTONER",
+   "name_ca": "Son Cotoner",
+   "name_es": "Son Cotoner",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B038_SON_DAMETO",
+   "name_ca": "Son Dameto",
+   "name_es": "Son Dameto",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B039_CAMP_SERRALTA",
+   "name_ca": "Camp d'en Serralta",
+   "name_es": "Camp d'en Serralta",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B040_FORTI",
+   "name_ca": "El Fortí",
+   "name_es": "El Fortí",
+   "district_code": "07040_D02_PONENT",
+   "district": "Districte 02: ponent"
+  },
+  {
+   "code": "07040_B041_SECAR_REAL",
+   "name_ca": "Es Secar de la Real",
+   "name_es": "Es Secar de la Real",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B042_ESTABLIMENTS",
+   "name_ca": "Establiments",
+   "name_es": "Establiments",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B043_SON_ESPANYOL",
+   "name_ca": "Son Espanyol",
+   "name_es": "Son Espanyol",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B044_SON_SARDINA",
+   "name_ca": "Son Sardina",
+   "name_es": "Son Sardina",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B045_CAS_CAPISCOL",
+   "name_ca": "Cas Capiscol",
+   "name_es": "Cas Capiscol",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B046_CAMP_REDO",
+   "name_ca": "Camp Redó",
+   "name_es": "Camp Redó",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B047_BONS_AIRES",
+   "name_ca": "Bons Aires",
+   "name_es": "Bons Aires",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B048_PLACA_TOROS",
+   "name_ca": "Plaça de Toros",
+   "name_es": "Plaça de Toros",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B049_SON_OLIVA",
+   "name_ca": "Son Oliva",
+   "name_es": "Son Oliva",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B050_AMANECER",
+   "name_ca": "Amanecer",
+   "name_es": "Amanecer",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B051_OLIVERA",
+   "name_ca": "S'Olivera",
+   "name_es": "S'Olivera",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B052_INDIOTERIA_URBA",
+   "name_ca": "Sa Indioteria (urbà)",
+   "name_es": "Sa Indioteria (urbà)",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B053_INDIOTERIA_RURAL",
+   "name_ca": "Sa Indioteria (rural)",
+   "name_es": "Sa Indioteria (rural)",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B054_ARXIDUC",
+   "name_ca": "Arxiduc",
+   "name_es": "Arxiduc",
+   "district_code": "07040_D03_NORD",
+   "district": "Districte 03: nord"
+  },
+  {
+   "code": "07040_B055_MARQUES_FONSANTA",
+   "name_ca": "Marquès de la Fontsanta",
+   "name_es": "Marquès de la Fontsanta",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B056_SON_RUTLAN",
+   "name_ca": "Son Rutlan",
+   "name_es": "Son Rutlan",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B057_VERGE_LLUC",
+   "name_ca": "Verge de Lluc",
+   "name_es": "Verge de Lluc",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B058_SON_CLADERA",
+   "name_ca": "Son Cladera",
+   "name_es": "Son Cladera",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B059_VIVER",
+   "name_ca": "Es Viver",
+   "name_es": "Es Viver",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B060_RAFAL_NOU",
+   "name_ca": "Es Rafal Nou",
+   "name_es": "Es Rafal Nou",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B061_RAFAL_VELL",
+   "name_ca": "Es Rafal Vell",
+   "name_es": "Es Rafal Vell",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B062_SON_FORTESA_NORD",
+   "name_ca": "Son Fortesa (nord)",
+   "name_es": "Son Fortesa (nord)",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B063_HOSTALETS",
+   "name_ca": "Els Hostalets",
+   "name_es": "Els Hostalets",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B064_SON_FORTESA_SUD",
+   "name_ca": "Son Fortesa (sud)",
+   "name_es": "Son Fortesa (sud)",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B065_SON_GOTLEU",
+   "name_ca": "Son Gotleu",
+   "name_es": "Son Gotleu",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B066_CAN_CAPES",
+   "name_ca": "Can Capes",
+   "name_es": "Can Capes",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B067_SON_CANALS",
+   "name_ca": "Son Canals",
+   "name_es": "Son Canals",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B068_SOLEDAT_NORD",
+   "name_ca": "La Soledat (nord)",
+   "name_es": "La Soledat (nord)",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B069_ESTADI_BALEAR",
+   "name_ca": "Estadi Balear",
+   "name_es": "Estadi Balear",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B070_PERE_GARAU",
+   "name_ca": "Pere Garau",
+   "name_es": "Pere Garau",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B071_FONERS",
+   "name_ca": "Foners",
+   "name_es": "Foners",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B072_NOU_LLEVANT",
+   "name_ca": "Nou Llevant",
+   "name_es": "Nou Llevant",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B073_SOLEDAT_SUD",
+   "name_ca": "La Soledat (sud)",
+   "name_es": "La Soledat (sud)",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B074_SON_MALFERIT",
+   "name_ca": "Son Malferit",
+   "name_es": "Son Malferit",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B078_SON_RIERA",
+   "name_ca": "Son Riera",
+   "name_es": "Son Riera",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B080_AEROPORT",
+   "name_ca": "Aeroport",
+   "name_es": "Aeroport",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B083_PILLARI",
+   "name_ca": "Es Pil·larí",
+   "name_es": "Es Pil·larí",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B084_SON_FERRIOL",
+   "name_ca": "Son Ferriol",
+   "name_es": "Son Ferriol",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B085_ARANJASSA",
+   "name_ca": "S'Aranjassa",
+   "name_es": "S'Aranjassa",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B086_SANT_JORDI",
+   "name_ca": "Sant Jordi",
+   "name_es": "Sant Jordi",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B087_CASA_BLANCA",
+   "name_ca": "Sa Casa Blanca",
+   "name_es": "Sa Casa Blanca",
+   "district_code": "07040_D04_LLEVANT",
+   "district": "Districte 04: llevant"
+  },
+  {
+   "code": "07040_B075_CAN_PERE_ANTONI",
+   "name_ca": "Can Pere Antoni",
+   "name_es": "Can Pere Antoni",
+   "district_code": "07040_D05_PLATJA_PALMA",
+   "district": "Districte 05: Platja de Palma"
+  },
+  {
+   "code": "07040_B076_MOLINAR",
+   "name_ca": "Es Molinar",
+   "name_es": "Es Molinar",
+   "district_code": "07040_D05_PLATJA_PALMA",
+   "district": "Districte 05: Platja de Palma"
+  },
+  {
+   "code": "07040_B077_COLL_RABASSA",
+   "name_ca": "Es Coll d'en Rabassa",
+   "name_es": "Es Coll d'en Rabassa",
+   "district_code": "07040_D05_PLATJA_PALMA",
+   "district": "Districte 05: Platja de Palma"
+  },
+  {
+   "code": "07040_B079_CAN_PASTILLA",
+   "name_ca": "Can Pastilla",
+   "name_es": "Can Pastilla",
+   "district_code": "07040_D05_PLATJA_PALMA",
+   "district": "Districte 05: Platja de Palma"
+  },
+  {
+   "code": "07040_B081_MERAVELLES",
+   "name_ca": "Les Meravelles",
+   "name_es": "Les Meravelles",
+   "district_code": "07040_D05_PLATJA_PALMA",
+   "district": "Districte 05: Platja de Palma"
+  },
+  {
+   "code": "07040_B082_ARENAL",
+   "name_ca": "S'Arenal",
+   "name_es": "S'Arenal",
+   "district_code": "07040_D05_PLATJA_PALMA",
+   "district": "Districte 05: Platja de Palma"
+  }
+ ]
+}
