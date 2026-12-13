@@ -24,8 +24,8 @@ Además:
   cuota de cumplimiento (rampa rojo → verde), sobre las **fronteras de los 5 distritos** (línea
   discontinua) y con la **clasificación oficial** de IBESTAT (89 barris en 5 distritos). Cada barrio
   lleva su distrito oficial y, cuando el nombre coincide, el nombre oficial del barri (código
-  `07040_B…`). Geometría de barrio: los 31 polígonos OSM con límite publicado; el resto queda sin
-  relleno a propósito, antes que inventar geometría.
+  `07040_B…`). Geometría: **88 barris oficiales digitalizados** del mapa *Districtes i zones
+  estadístiques* del IMI Palma (georreferenciado a UTM31N); falta solo L'Aranjassa.
 - **Buscador de direcciones**: geocodificador CartoCiudad del IGN, sin clave.
 - **Fondo**: oscuro (OpenFreeMap, vectorial) u **ortofoto PNOA** del IGN por WMTS. Ninguno
   necesita clave de API.
@@ -90,7 +90,7 @@ python3 scripts/serve_range.py 8899     # → http://127.0.0.1:8899
   específico.
 - **Se incluyen árboles forestales** (Serra de Tramuntana). Su efecto sobre el resultado es ≤0,34
   puntos porcentuales.
-- **Barrios: clasificación oficial, geometría parcial**: los nombres y la jerarquía (89 barris en 5 distritos) vienen de la clasificación oficial del IBESTAT (`CL_BARRIOS_ES53`); la geometría de barrio son los 31 polígonos que OSM tiene publicados. La capa oficial de polígonos (`ADMBARRIOS`, IDE Palma) no era accesible desde aquí, así que los 58 barris restantes se clasifican pero no se dibujan.
+- **Barrios digitalizados**: los **88 polígonos** de barrio se digitalizaron del mapa oficial *Districtes i zones estadístiques* del IMI Palma (PDF vectorial, georreferenciado por su retícula UTM: 7,76 m/pt, error de ajuste 0). Es una reproducción fiel a escala del mapa oficial (no survey-grade). Nombres y distritos vienen del IBESTAT (`CL_BARRIOS_ES53`). Falta **L'Aranjassa (85)**.
 
 ## Fuentes y licencias
 
